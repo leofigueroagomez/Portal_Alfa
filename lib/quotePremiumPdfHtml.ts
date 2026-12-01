@@ -63,15 +63,26 @@ function getLogoDataUrl() {
   return logoDataUrl;
 }
 
-function buildTermsList(snapshot: QuotePdfSnapshot) {
+function buildTermsList(
+  snapshot: QuotePdfSnapshot,
+  branding?: QuotePremiumPdfBranding
+) {
   const terms = snapshot.terms;
+  const totalWithIvaMxn = getDisplayTotals(snapshot, branding).totalMxn;
+  const paymentLines = terms.payment100Advance
+    ? ["Anticipo: 100% del total de la propuesta."]
+    : [
+        `Anticipo: 70% del total de la propuesta, ${formatCurrency(
+          totalWithIvaMxn * 0.7,
+          "MXN"
+        )} MXN (IVA incluido).`,
+        `Finiquito: 30% del total de la propuesta, ${formatCurrency(
+          totalWithIvaMxn * 0.3,
+          "MXN"
+        )} MXN (IVA incluido).`,
+      ];
   const lines = [
-    terms.payment100Advance
-      ? "Anticipo: 100% del total de la propuesta."
-      : `Anticipo de equipos: ${formatCurrency(
-          snapshot.totals.equipmentTotalUsd,
-          "USD"
-        )}. Mano de obra conforme a condiciones comerciales acordadas.`,
+    ...paymentLines,
     "Todos los precios de equipos estan expresados en USD y la mano de obra en MXN.",
     "El pago debera ser en Pesos Mexicanos, considerando el Tipo de Cambio DOF del dia de pago.",
     "Incluye 16% de IVA.",
@@ -521,20 +532,26 @@ function buildNotes(snapshot: QuotePdfSnapshot) {
   `;
 }
 
-function buildTerms(snapshot: QuotePdfSnapshot) {
+function buildTerms(
+  snapshot: QuotePdfSnapshot,
+  branding?: QuotePremiumPdfBranding
+) {
   return `
     <section class="closing-section">
       <h3>Condiciones comerciales</h3>
-      <ol>${buildTermsList(snapshot)}</ol>
+      <ol>${buildTermsList(snapshot, branding)}</ol>
     </section>
   `;
 }
 
-function buildClosing(snapshot: QuotePdfSnapshot) {
+function buildClosing(
+  snapshot: QuotePdfSnapshot,
+  branding?: QuotePremiumPdfBranding
+) {
   return `
     <section class="closing">
       ${buildNotes(snapshot)}
-      ${buildTerms(snapshot)}
+      ${buildTerms(snapshot, branding)}
     </section>
   `;
 }
@@ -961,7 +978,7 @@ export function buildQuotePremiumPdfHtml(
     ${buildExecutiveSummary(snapshot, branding)}
     ${buildDiagnosticContext(snapshot)}
     ${sectionsHtml}
-    ${buildClosing(snapshot)}
+    ${buildClosing(snapshot, branding)}
   </body>
 </html>`;
 }
