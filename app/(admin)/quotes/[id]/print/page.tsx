@@ -400,18 +400,14 @@ export default async function QuotePrintPage({
   const paymentTerms = termsSettings.payment_100_advance
     ? ["Anticipo: 100% del total de la propuesta."]
     : [
-        `Anticipo: 100% del monto de equipos en USD: ${formatCurrency(
-          displayEquipmentTotalUSD,
-          "USD"
-        )}`,
-        `Avance para inicio de trabajos: 50% de mano de obra MXN: ${formatCurrency(
-          laborTotal * 0.5,
+        `Anticipo: 70% del total de la propuesta, ${formatCurrency(
+          displayTotalMXN * 0.7,
           "MXN"
-        )}`,
-        `Finiquito: 50% de mano de obra MXN: ${formatCurrency(
-          laborTotal * 0.5,
+        )} MXN (IVA incluido).`,
+        `Finiquito: 30% del total de la propuesta, ${formatCurrency(
+          displayTotalMXN * 0.3,
           "MXN"
-        )}`,
+        )} MXN (IVA incluido).`,
       ];
 
   const conduitAndCablingTerm =
