@@ -407,6 +407,178 @@ export const STATIC_BLOG_POSTS: BlogPost[] = [
     relatedSolutionCta: "Ver Audio y Video",
   },
   {
+    slug: "sonos-arc-ultra-cine-en-casa-dolby-atmos-una-barra",
+    title: "Sonos Arc Ultra: el cine en casa con Dolby Atmos en una sola barra",
+    subtitle:
+      "Una barra de 1.18 metros que resuelve diálogos, graves y sonido envolvente, con un solo cable HDMI y espacio para crecer.",
+    metaDescription:
+      "Sonos Arc Ultra explicada: audio espacial 9.1.4 con Dolby Atmos, tecnología Sound Motion, conexión HDMI eARC y cómo ampliarla con Sub y Era 300. Datos de fuentes oficiales de Sonos.",
+    excerpt:
+      "El mejor sonido de una sala no debería exigir una pared llena de bocinas. Arc Ultra concentra el sonido espacial en una barra delgada y se amplía cuando el proyecto lo pide.",
+    category: "Audio & Video Hi-Fi",
+    categorySlug: "audio-video",
+    tags: ["Sonos", "Arc Ultra", "Dolby Atmos", "Cine en casa", "Barra de sonido", "Audio residencial"],
+    publishedAt: "2026-12-02",
+    publishedAtFormatted: "2 de Diciembre, 2026",
+    readTime: "5 min de lectura",
+    coverImage: "/catalog/sonos/arc-ultra.avif",
+    coverImageAlt: "Barra de sonido Sonos Arc Ultra",
+    coverImageCaption: "Sonos Arc Ultra.",
+    author: {
+      name: "Ing. Leonardo Figueroa",
+      role: "Director de Ingeniería e Integración | ALFA High End Services",
+    },
+    aiEditorialDisclosure: {
+      isAiAssisted: true,
+      reviewedBy: "Equipo de Ingeniería y Sistemas de Seguridad de ALFA",
+      role: "Validación de especificaciones de hardware, protocolos de red y directrices de instalación en México",
+      summary:
+        "Este artículo fue investigado y redactado con asistencia de Inteligencia Artificial especializada y revisado exhaustivamente por los ingenieros de ALFA High End Services.",
+      guidelinesNote:
+        "Cumpliendo con los estándares de calidad E-E-A-T de Google Search Central, transparentamos el uso de herramientas de IA en la síntesis de documentación técnica, garantizando exactitud operativa y respaldo profesional.",
+    },
+    whatsappQuoteMessage:
+      "Hola ALFA, leí su artículo sobre la Sonos Arc Ultra y me interesa recibir asesoría para el audio de mi sala.",
+    topicName: "Sonos Arc Ultra",
+    spotlight: {
+      title: "Sonos Arc Ultra",
+      text: "Dolby Atmos 9.1.4 · Sound Motion · HDMI eARC",
+    },
+    quickSpecsTitle: "Ficha Técnica Rápida · Sonos Arc Ultra",
+    fullSpecsTitle: "Especificaciones Técnicas Detalladas",
+    midCta: {
+      eyebrow: "Atención Técnica Inmediata",
+      title: "¿Quieres cine en casa con Sonos Arc Ultra?",
+      text: "Cotiza con los ingenieros de ALFA. Revisamos tu sala, tu televisión y el crecimiento que quieres darle al sistema.",
+      label: "Cotizar por WhatsApp Ahora",
+    },
+    sidebarCta: {
+      eyebrow: "Cotización Inmediata",
+      title: "Sonos Arc Ultra",
+      text: "Solicita una propuesta de audio para tu sala.",
+      label: "Contactar por WhatsApp",
+    },
+    closingCta: {
+      eyebrow: "Audio residencial",
+      title: "Un sonido a la medida de tu sala",
+      text: "En ALFA definimos contigo la ubicación, la conexión y la ampliación del sistema, y nos encargamos de la instalación y la puesta en marcha.",
+      label: "Pedir Cotización por WhatsApp",
+    },
+    technicalSpecs: [
+      { label: "Producto", value: "Sonos Arc Ultra, barra de sonido con Dolby Atmos" },
+      { label: "Audio espacial", value: "9.1.4 con Dolby Atmos" },
+      { label: "Drivers", value: "14 drivers diseñados por Sonos" },
+      { label: "Graves", value: "Sound Motion, woofer de cuatro motores y doble membrana" },
+      { label: "Amplificación", value: "15 amplificadores digitales Clase D" },
+      { label: "Dimensiones", value: "75 mm de alto, 1,178 mm de ancho y 110.6 mm de profundidad" },
+      { label: "Peso", value: "5.9 kg" },
+      { label: "Conexión a la TV", value: "HDMI eARC/ARC, con cable HDMI incluido" },
+      { label: "Red y audio inalámbrico", value: "Wi-Fi, Bluetooth 5.3 y AirPlay 2; puerto Ethernet 10/100" },
+      { label: "Voz", value: "Sonos Voice Control y Amazon Alexa (según país e idioma)" },
+      { label: "Acabados", value: "Negro y blanco, mate" },
+    ],
+    tableOfContents: [
+      { id: "una-sala-sin-bocinas", title: "1. Una sala sin pared de bocinas" },
+      { id: "sound-motion", title: "2. Sound Motion y el sonido espacial" },
+      { id: "una-conexion", title: "3. Un solo cable a la televisión" },
+      { id: "crecer", title: "4. Crecer con Sub y Era 300" },
+      { id: "instalacion", title: "5. Instalación y calibración" },
+      { id: "preguntas-frecuentes", title: "6. Preguntas frecuentes" },
+    ],
+    sections: [
+      {
+        id: "una-sala-sin-bocinas",
+        title: "1. Una sala sin pared de bocinas",
+        content: [
+          "Un buen sistema de cine en casa se nota por lo que escuchas, no por lo que ves. Durante años eso significó bocinas en cada esquina, receptores y cableado a la vista.",
+          "Sonos Arc Ultra propone otra ruta: una barra de 1,178 mm de ancho y 75 mm de alto que se coloca frente a la televisión y concentra el sonido espacial en un solo equipo.",
+          "Para el dueño de la casa, la sala queda limpia. Para el arquitecto, el audio deja de pelear con el diseño del espacio.",
+        ],
+      },
+      {
+        id: "sound-motion",
+        title: "2. Sound Motion y el sonido espacial",
+        content: [
+          "Según Sonos, Arc Ultra ofrece una experiencia de audio espacial 9.1.4 con Dolby Atmos. Dos de sus tweeters apuntan hacia arriba para crear canales de altura, de modo que el sonido también llega desde arriba.",
+          "El equipo integra 14 drivers y 15 amplificadores digitales Clase D. Para los graves, Sonos emplea Sound Motion, un woofer de cuatro motores y doble membrana en un formato plano y compacto.",
+          "Los diálogos tienen su propio control: la función de mejora de voz usa inteligencia artificial para detectar la voz humana y hacer más claras las palabras, y se ajusta desde la app de Sonos.",
+        ],
+        callout: {
+          type: "highlight",
+          title: "El resultado",
+          text: "Diálogos claros, graves con cuerpo y sonido que se mueve por la sala, sin llenarla de equipo.",
+        },
+      },
+      {
+        id: "una-conexion",
+        title: "3. Un solo cable a la televisión",
+        content: [
+          "Arc Ultra se conecta al puerto HDMI eARC/ARC de la televisión con el cable HDMI que incluye. Con eso, el volumen se controla con el control remoto de la propia TV.",
+          "Sonos indica que también funciona con AirPlay 2, Bluetooth 5.3 y Wi-Fi, y que se maneja con la app de Sonos, con controles táctiles en la barra o por voz con Sonos Voice Control y Amazon Alexa. La disponibilidad de los asistentes varía por país e idioma.",
+          "Para el contenido en Dolby Atmos se requiere una televisión compatible, algo que revisamos en ALFA antes de instalar.",
+        ],
+      },
+      {
+        id: "crecer",
+        title: "4. Crecer con Sub y Era 300",
+        content: [
+          "Arc Ultra funciona sola, pero no obliga a quedarse ahí. Sonos recomienda sumar un Sonos Sub y dos bocinas traseras Era 300 para la experiencia envolvente completa con Dolby Atmos.",
+          "Esto permite empezar con la barra y ampliar el sistema cuando la sala, el presupuesto o la obra lo permitan, sin cambiar lo ya instalado.",
+        ],
+        bullets: [
+          "Barra de sonido Arc Ultra al frente.",
+          "Sonos Sub para reforzar los graves.",
+          "Dos Era 300 como bocinas traseras.",
+        ],
+      },
+      {
+        id: "instalacion",
+        title: "5. Instalación y calibración",
+        content: [
+          "La barra puede colocarse sobre un mueble o montarse en la pared, debajo o encima de la televisión, con el soporte de pared de Arc Ultra, que se vende por separado. Sonos recomienda dejar al menos 10 cm entre la barra montada y la televisión.",
+          "Sonos incluye Trueplay, un software que mide la acústica del cuarto y ajusta el ecualizador. En ALFA realizamos la conexión, la configuración y la puesta en marcha, y dejamos el sistema integrado con el resto de tu audio.",
+        ],
+        callout: {
+          type: "quote",
+          title: "¿Planeas el audio de una sala o de un cine en casa?",
+          text: "Escríbenos por WhatsApp. Revisamos tu espacio y te proponemos el sistema que mejor se adapta.",
+        },
+      },
+      {
+        id: "preguntas-frecuentes",
+        title: "6. Preguntas frecuentes",
+        content: [
+          "Estas son las dudas más comunes antes de elegir una barra de sonido con Dolby Atmos.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Qué necesito para escuchar Dolby Atmos?",
+        answer:
+          "Una televisión compatible y contenido en Dolby Atmos. La barra se conecta al puerto HDMI eARC/ARC de la TV.",
+      },
+      {
+        question: "¿Necesito bocinas traseras o subwoofer?",
+        answer:
+          "No. Arc Ultra funciona por sí sola. Sonos recomienda sumar un Sonos Sub y dos Era 300 para la experiencia envolvente completa, y se pueden agregar después.",
+      },
+      {
+        question: "¿Se puede montar en la pared?",
+        answer:
+          "Sí, con el soporte de pared de Arc Ultra, que se vende por separado. Se instala debajo de la televisión (lo recomendado) o encima, con al menos 10 cm de separación.",
+      },
+      {
+        question: "¿Funciona con AirPlay 2 y con asistentes de voz?",
+        answer:
+          "Sí. Sonos indica compatibilidad con AirPlay 2, Sonos Voice Control y Amazon Alexa. La disponibilidad de los asistentes de voz varía por país e idioma.",
+      },
+    ],
+    relatedSolutionHref: "/servicios/audio-video",
+    relatedSolutionLabel: "Audio & Video",
+    relatedSolutionCta: "Ver Audio & Video",
+  },
+  {
     slug: "lockers-inteligentes-hikvision-ds-klm28-12-control-acceso-facial",
     title: "Lockers Inteligentes Hikvision DS-KLM28-12: Automatización, Reconocimiento Facial y Control de Acceso",
     subtitle:
