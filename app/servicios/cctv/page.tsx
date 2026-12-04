@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s | ALFA" del layout raiz
   // agregue un segundo sufijo de marca.
-  title: { absolute: "CCTV y Cámaras de Seguridad IP | ALFA High End Services" },
+  title: { absolute: "Cámaras de Seguridad y CCTV en Guadalajara | ALFA" },
   description:
     "Diseño e instalación de CCTV, cámaras de seguridad IP, videovigilancia perimetral inteligente y monitoreo en tiempo real para residencias y empresas en Guadalajara y Zapopan.",
   alternates: {
     canonical: "/servicios/cctv",
   },
   openGraph: {
-    title: "CCTV y Cámaras de Seguridad IP | ALFA High End Services",
+    title: "Cámaras de Seguridad y CCTV en Guadalajara | ALFA",
     description:
       "Sistemas de videovigilancia de alta gama: cámaras 4K, visión nocturna a color y analítica inteligente para residencias y empresas.",
     type: "website",

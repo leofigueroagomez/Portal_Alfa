@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s | ALFA" del layout raiz
   // agregue un segundo sufijo de marca.
-  title: { absolute: "Control de Acceso y Automatización | ALFA High End Services" },
+  title: { absolute: "Control de Acceso y Automatización en Guadalajara | ALFA" },
   description:
     "Soluciones de control de acceso vehicular y peatonal, videointercomunicadores IP, chapas inteligentes y automatización Lutron para residencias y corporativos en Guadalajara y Zapopan.",
   alternates: {
     canonical: "/servicios/control-de-acceso",
   },
   openGraph: {
-    title: "Control de Acceso y Automatización | ALFA High End Services",
+    title: "Control de Acceso y Automatización en Guadalajara | ALFA",
     description:
       "Control de accesos inteligente: cerraduras digitales, intercomunicación IP, plumas vehiculares y automatización integrada.",
     type: "website",

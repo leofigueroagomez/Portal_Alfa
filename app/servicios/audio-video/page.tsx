@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s | ALFA" del layout raiz
   // agregue un segundo sufijo de marca.
-  title: { absolute: "Audio y Video Profesional | ALFA High End Services" },
+  title: { absolute: "Audio y Video Profesional en Guadalajara | ALFA" },
   description:
     "Diseñamos e implementamos soluciones de audio y video para residencias, salas de juntas, espacios corporativos y proyectos especiales. Experiencias audiovisuales pensadas para disfrutarse todos los días.",
   alternates: {
     canonical: "/servicios/audio-video",
   },
   openGraph: {
-    title: "Audio y Video Profesional | ALFA High End Services",
+    title: "Audio y Video Profesional en Guadalajara | ALFA",
     description:
       "Diseño e integración de audio de alta fidelidad, salas de juntas y Home Cinema.",
     type: "website",
