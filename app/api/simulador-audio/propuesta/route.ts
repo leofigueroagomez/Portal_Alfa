@@ -145,7 +145,12 @@ export async function POST(request: Request) {
       email: access.email,
       customerType: projectType,
       service: "Propuesta de audio a partir de su diseño",
-      message,
+      // El mensaje de leads se corta en 2000 caracteres; el correo lleva el
+      // resumen completo y la nota del cliente.
+      message: [summary, note ? `Nota del cliente: ${note}` : ""]
+        .filter(Boolean)
+        .join("\n\n")
+        .slice(0, 12000),
       stored: true,
     });
     if (!notified) {
