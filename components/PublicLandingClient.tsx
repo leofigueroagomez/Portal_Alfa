@@ -16,7 +16,6 @@ import {
   ChevronDown,
   ClipboardCheck,
   FileStack,
-  Headphones,
   KeyRound,
   Lightbulb,
   Menu,
@@ -87,13 +86,6 @@ const highEndSolutions = [
     href: "/servicios/control-de-acceso",
     desc: "Intercomunicadores IP, cerraduras biométricas y control vehicular.",
   },
-  {
-    title: "ALFA OS (Gestión de proyectos)",
-    highlight: "Plataforma Propietaria",
-    icon: Headphones,
-    href: "/alfa-os",
-    desc: "Seguimiento en tiempo real, bitácora fotográfica de obra y soporte postventa.",
-  },
 ];
 
 const navSystems = [
@@ -135,19 +127,29 @@ const navSystems = [
     href: "/servicios/control-de-acceso",
     icon: SlidersHorizontal,
   },
-  {
-    title: "ALFA OS (Seguimiento de Proyectos)",
-    subtitle: "Plataforma cliente, evidencias y garantías",
-    href: "/alfa-os",
-    icon: Headphones,
-  },
 ];
 
-const alfaOsItems = [
-  { title: "Seguimiento en tiempo real", icon: ClipboardCheck },
-  { title: "Evidencias organizadas", icon: Camera },
-  { title: "Historial completo", icon: FileStack },
-  { title: "Soporte centralizado", icon: Wrench },
+const workMethodItems = [
+  {
+    title: "Avances que no tienes que pedir",
+    desc: "Te reportamos el avance de la obra sin que tengas que preguntar.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Bitácora fotográfica",
+    desc: "Fotografiamos lo que queda oculto en muros y plafones antes de cerrarlo.",
+    icon: Camera,
+  },
+  {
+    title: "Documentación de entrega",
+    desc: "Planos finales, configuraciones y manuales al cerrar el proyecto.",
+    icon: FileStack,
+  },
+  {
+    title: "Soporte posterior",
+    desc: "Un solo contacto que conoce tu sistema para ajustes y garantías.",
+    icon: Wrench,
+  },
 ];
 
 const projectGallery = [
@@ -269,7 +271,6 @@ const interestOptions = [
   "Control de acceso y automatización",
   "Proyecto integral llave en mano",
   "Alianza para despacho / Arquitectura",
-  "Soporte y póliza ALFA OS",
   "Otro",
 ];
 
@@ -489,12 +490,6 @@ export default function PublicLanding() {
               Blog
             </Link>
             <Link
-              href="/alfa-os"
-              className="rounded border border-white/10 px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-zinc-300 transition hover:border-[#B84A5A] hover:text-white"
-            >
-              ALFA OS
-            </Link>
-            <Link
               href="/arquitectos"
               className="rounded border border-white/10 px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-zinc-300 transition hover:border-[#B84A5A] hover:text-white"
             >
@@ -502,16 +497,10 @@ export default function PublicLanding() {
             </Link>
             <a
               href="#diagnostico"
-              className="rounded border border-white/15 px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-zinc-200 transition hover:border-[#B84A5A] hover:text-white"
-            >
-              Diagnóstico
-            </a>
-            <Link
-              href="/login"
               className="rounded bg-[#7A1F2B] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#5A1320]"
             >
-              Portal
-            </Link>
+              Cotizar
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle Button */}
@@ -573,14 +562,6 @@ export default function PublicLanding() {
                 <ArrowRight className="h-4 w-4 text-[#B84A5A]" />
               </Link>
               <Link
-                href="/alfa-os"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/5"
-              >
-                <span>Plataforma ALFA OS</span>
-                <ArrowRight className="h-4 w-4 text-[#B84A5A]" />
-              </Link>
-              <Link
                 href="/arquitectos"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/5"
@@ -591,17 +572,10 @@ export default function PublicLanding() {
               <a
                 href="#diagnostico"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center rounded bg-white/5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+                className="flex items-center justify-center rounded bg-[#7A1F2B] py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
               >
                 Solicitar diagnóstico
               </a>
-              <Link
-                href="/login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center rounded bg-[#7A1F2B] py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
-              >
-                Acceso Portal
-              </Link>
             </div>
           </div>
         ) : null}
@@ -620,7 +594,7 @@ export default function PublicLanding() {
               Ingeniería e integración tecnológica para proyectos que no admiten concesiones.
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-300 sm:text-lg">
-              Especialistas en control de iluminación Lutron, audio de referencia, infraestructura de red y seguridad crítica. Proyectos llave en mano con seguimiento transparente en ALFA OS.
+              Especialistas en control de iluminación Lutron, audio de referencia, infraestructura de red y seguridad crítica. Proyectos llave en mano en Guadalajara y Zapopan, con un solo responsable de principio a fin.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
@@ -650,12 +624,12 @@ export default function PublicLanding() {
 
           <div className="relative min-h-[420px] overflow-hidden rounded border border-white/10 bg-zinc-950 shadow-2xl shadow-black/40">
             <Image
-              src="/logo-alfa-os.png"
-              alt="ALFA OS"
-              width={760}
-              height={460}
+              src="/portfolio/salon-de-audio-vm/hero.jpg"
+              alt="Salón de audio con McIntosh y Bowers & Wilkins integrado por ALFA en Guadalajara"
+              fill
               priority
-              className="absolute inset-x-0 top-8 mx-auto h-auto w-[78%] max-w-[520px] object-contain"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover opacity-80"
             />
             <div className="absolute inset-x-6 bottom-6 border border-white/10 bg-black/55 p-5 backdrop-blur">
               <p className="text-sm font-semibold text-white">
@@ -927,109 +901,41 @@ export default function PublicLanding() {
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#F0B8C0]">
-              ALFA OS
+              Así trabajamos
             </p>
             <h2 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
               Nunca tendrás que preguntar: ¿Cómo va mi proyecto?
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-              Con ALFA OS tendrás acceso a la información más importante de tu
-              proyecto desde un solo lugar, con la transparencia y el
-              seguimiento que nuestros clientes esperan.
+              Cada proyecto se documenta de principio a fin: avances,
+              fotografías de lo que queda oculto y la información técnica de
+              tu sistema, para que decidas con datos y no con suposiciones.
             </p>
             <p className="mt-8 border-l-2 border-[#B84A5A] pl-5 text-base font-medium leading-8 text-zinc-200">
-              ALFA OS forma parte de nuestra filosofía de trabajo: mantener a
-              nuestros clientes informados, respaldados y acompañados durante
-              todo el ciclo de vida de cada proyecto.
+              Es nuestra forma de trabajar: mantener a cada cliente informado,
+              respaldado y acompañado durante todo el ciclo de vida de su
+              proyecto.
             </p>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-[#151515] p-3 shadow-2xl shadow-black/40 sm:p-4">
-            <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[#0F0F0F]">
-              <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-5 py-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#B84A5A]">
-                    Proyecto
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold text-white">
-                    Sala de Juntas Corporativa
+          <div className="grid gap-3 sm:grid-cols-2">
+            {workMethodItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                >
+                  <Icon className="h-6 w-6 text-[#B84A5A]" aria-hidden="true" />
+                  <h3 className="mt-5 text-base font-semibold leading-6 text-white">
+                    {item.title}
                   </h3>
-                </div>
-                <span className="rounded-full border border-[#B84A5A]/40 bg-[#7A1F2B]/20 px-3 py-1 text-xs font-semibold text-[#F0B8C0]">
-                  En ejecución
-                </span>
-              </div>
-
-              <div className="grid gap-4 p-5 sm:grid-cols-[1fr_0.78fr]">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-sm text-zinc-400">Progreso</p>
-                      <p className="mt-2 text-4xl font-semibold text-white">
-                        80%
-                      </p>
-                    </div>
-                    <ClipboardCheck
-                      className="h-8 w-8 text-[#B84A5A]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-4/5 rounded-full bg-[#7A1F2B]" />
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                  <p className="text-sm text-zinc-400">Evidencias</p>
-                  <p className="mt-3 text-3xl font-semibold text-white">
-                    42
+                  <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    {item.desc}
                   </p>
-                  <p className="mt-1 text-sm text-zinc-400">fotografías</p>
                 </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:col-span-2">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-sm text-zinc-400">Documentos</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {["Cotización", "Alcances", "Entrega"].map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-zinc-200"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <FileStack
-                      className="h-8 w-8 text-[#B84A5A]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-3 sm:col-span-2 sm:grid-cols-4">
-                  {alfaOsItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.title}
-                        className="min-h-32 rounded-2xl border border-white/10 bg-white/[0.035] p-4"
-                      >
-                        <Icon
-                          className="h-5 w-5 text-[#B84A5A]"
-                          aria-hidden="true"
-                        />
-                        <h3 className="mt-5 text-sm font-semibold leading-5 text-white">
-                          {item.title}
-                        </h3>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1473,11 +1379,6 @@ export default function PublicLanding() {
                   Control de Acceso
                 </Link>
               </li>
-              <li>
-                <Link href="/alfa-os" className="transition hover:text-white">
-                  ALFA OS (Seguimiento)
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -1528,11 +1429,6 @@ export default function PublicLanding() {
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="transition hover:text-white">
-                  Portal de Clientes
-                </Link>
-              </li>
-              <li>
                 <Link
                   href="/aviso-de-privacidad"
                   className="transition hover:text-white"
@@ -1555,9 +1451,6 @@ export default function PublicLanding() {
               className="transition hover:text-zinc-400"
             >
               Aviso de Privacidad
-            </Link>
-            <Link href="/login" className="transition hover:text-zinc-400">
-              Acceso Portal
             </Link>
           </div>
         </div>

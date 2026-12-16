@@ -141,10 +141,10 @@ export default async function ProductDetailPage({ params }: Props) {
               Catálogo {product.brand_name}
             </Link>
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded-lg bg-[#9E1B32] hover:bg-[#B91C3C] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
                   <p className="text-[10px] uppercase font-bold text-[#E07A8B]">Integración</p>
-                  <p className="text-xs font-semibold text-zinc-200 mt-0.5">ALFA OS Cloud</p>
+                  <p className="text-xs font-semibold text-zinc-200 mt-0.5">Instalación en Guadalajara</p>
                 </div>
               </div>
             </div>

@@ -450,9 +450,6 @@ export default function AudioVideoPage() {
             <Link href="/servicios/cctv" className="hover:text-zinc-300 transition">
               CCTV
             </Link>
-            <Link href="/alfa-os" className="hover:text-zinc-300 transition">
-              ALFA OS
-            </Link>
             <Link href="/aviso-de-privacidad" className="hover:text-zinc-300 transition">
               Aviso de Privacidad
             </Link>

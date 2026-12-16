@@ -165,15 +165,9 @@ export default function IluminacionPage() {
             </Link>
             <Link
               href="/#diagnostico"
-              className="hidden rounded border border-white/15 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-zinc-200 transition hover:border-[#B84A5A] hover:text-white sm:inline-flex"
-            >
-              Diagnóstico
-            </Link>
-            <Link
-              href="/login"
               className="rounded bg-[#7A1F2B] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#5A1320]"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>
@@ -414,9 +408,6 @@ export default function IluminacionPage() {
             </Link>
             <Link href="/servicios/control-de-acceso" className="hover:text-zinc-300 transition">
               Control de Acceso
-            </Link>
-            <Link href="/alfa-os" className="hover:text-zinc-300 transition">
-              ALFA OS
             </Link>
             <Link href="/aviso-de-privacidad" className="hover:text-zinc-300 transition">
               Aviso de Privacidad

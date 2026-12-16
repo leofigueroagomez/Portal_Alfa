@@ -42,7 +42,7 @@ El trabajo se habilita por fases. **Solo haces lo de la fase en la que estás.**
 | Qué | Dónde |
 |---|---|
 | Dominio canónico | `https://www.alfait.com.mx` (`lib/siteUrl.ts`, lista blanca). |
-| Rutas públicas indexables | `/`, `/servicios/{iluminacion,audio-video,redes,cctv,control-de-acceso}`, `/lutron-guadalajara`, `/simulador-audio`, `/alfa-os`, `/arquitectos`, `/marcas`, `/marcas/[marca]`, `/marcas/[marca]/[modelo]`, `/portafolio`, `/portafolio/[slug]`, `/blog`, `/blog/[slug]`, `/aviso-de-privacidad`. |
+| Rutas públicas indexables | `/`, `/servicios/{iluminacion,audio-video,redes,cctv,control-de-acceso}`, `/lutron-guadalajara`, `/simulador-audio`, `/arquitectos`, `/marcas`, `/marcas/[marca]`, `/marcas/[marca]/[modelo]`, `/portafolio`, `/portafolio/[slug]`, `/blog`, `/blog/[slug]`, `/aviso-de-privacidad`. `/alfa-os` salió del sitemap y de los enlaces del sitio el 2026-12-16 (el portal ya no está en línea). |
 | Sitemap y robots | `app/sitemap.ts`, `app/robots.ts`. |
 | Títulos | `lib/seoTitle.ts` deja la marca "ALFA" una sola vez. Respétalo. |
 | Blog | Estático, en `lib/blogData.ts` (`STATIC_BLOG_POSTS`): 9 artículos al 2026-11-26. Cada uno trae `slug`, título, subtítulo, `publishedAt`, secciones, FAQ y CTA. |

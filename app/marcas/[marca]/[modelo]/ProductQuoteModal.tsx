@@ -141,7 +141,7 @@ export default function ProductQuoteModal({ product }: Props) {
               <div>
                 <div className="mb-6">
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E07A8B]">
-                    Cotización de Producto • ALFA OS
+                    Cotización de Producto
                   </span>
                   <h3 className="mt-1 text-xl font-bold font-serif text-white">
                     {product.brand_name} {product.model}
@@ -247,7 +247,7 @@ export default function ProductQuoteModal({ product }: Props) {
                   </button>
 
                   <p className="text-[11px] text-zinc-500 text-center font-light">
-                    Tus datos se procesan de forma segura en ALFA OS para enviarte cotización formal y asesoría de ingeniería.
+                    Usamos tus datos solo para enviarte la cotización formal y asesoría de ingeniería.
                   </p>
                 </form>
               </div>

@@ -96,16 +96,10 @@ export default async function BlogPage() {
               Marcas
             </Link>
             <Link
-              href="/alfa-os"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 transition hover:text-white hidden md:block"
-            >
-              ALFA OS
-            </Link>
-            <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded-lg bg-[#7A1F2B] hover:bg-[#5A1320] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition"
             >
-              Portal ALFA OS
+              Cotizar
             </Link>
           </div>
         </div>
@@ -300,9 +294,6 @@ export default async function BlogPage() {
             </Link>
             <Link href="/portafolio" className="hover:text-zinc-300 transition">
               Portafolio
-            </Link>
-            <Link href="/alfa-os" className="hover:text-zinc-300 transition">
-              ALFA OS
             </Link>
             <Link href="/aviso-de-privacidad" className="hover:text-zinc-300 transition">
               Aviso de Privacidad

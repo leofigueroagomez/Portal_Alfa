@@ -10,6 +10,7 @@ import {
   readTurnstileToken,
   verifyTurnstileToken,
 } from "@/lib/turnstile";
+import { notifyNewLead, type LeadNotice } from "@/lib/leadNotification";
 import { createSupabaseAdminClient } from "@/services/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
@@ -137,6 +138,7 @@ export async function POST(request: Request) {
     customerType: String(body?.customerType || "").trim().slice(0, 50),
     company: String(body?.company || "").trim().slice(0, 120),
     phone: String(body?.phone || "").trim().slice(0, 30),
+    email: String(body?.email || "").trim().slice(0, 160),
     service: String(body?.service || "").trim().slice(0, 200),
     message: String(body?.message || "").trim().slice(0, 2000),
     interest: String(body?.interest || "").trim().slice(0, 100),
@@ -161,8 +163,16 @@ export async function POST(request: Request) {
     );
   }
 
+  // Un interes que no esta en la lista no es razon para perder un prospecto:
+  // los modales de marcas y portafolio mandan textos propios (marca o
+  // categoria del caso) que antes se rechazaban con 400. Se guarda en el
+  // mensaje y la columna queda vacia.
+  if (lead.interest && !allowedInterests.includes(lead.interest)) {
+    lead.message = [`[Interés: ${lead.interest}]`, lead.message].filter(Boolean).join("\n").slice(0, 2000);
+    lead.interest = "";
+  }
+
   if (
-    (lead.interest && !allowedInterests.includes(lead.interest)) ||
     (lead.budgetRange && !allowedBudgetRanges.includes(lead.budgetRange)) ||
     (lead.timeline && !allowedTimelines.includes(lead.timeline))
   ) {
@@ -179,15 +189,50 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Payload invalido" }, { status: 400 });
   }
 
+  const notice: Omit<LeadNotice, "stored"> = {
+    origin: "Formulario del sitio",
+    name: lead.name,
+    phone: lead.phone,
+    customerType:
+      lead.customerType === "arquitecto_interiorista"
+        ? "Despacho de arquitectura / interiorismo"
+        : lead.customerType,
+    company: lead.company || null,
+    service: lead.service,
+    interest: lead.interest || null,
+    budgetRange: lead.budgetRange || null,
+    timeline: lead.timeline || null,
+    message: lead.message || null,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) ? lead.email : null,
+    // Los modales de cotizacion no mandan atribucion: la pagina de donde se
+    // envio sale del Referer.
+    landingPage:
+      attribution.landing_page || request.headers.get("referer")?.slice(0, 500) || null,
+    referrer: attribution.referrer || null,
+    campaign:
+      [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign]
+        .filter(Boolean)
+        .join(" / ") || (attribution.gclid ? "Google Ads (gclid)" : null),
+  };
+
+  let stored = false;
+
   try {
     const supabase = createSupabaseAdminClient();
+    // leads_customer_type_check no acepta "arquitecto_interiorista": antes el
+    // INSERT fallaba y el prospecto del despacho se perdia. Se guarda como
+    // residencial y el tipo real queda en el mensaje y en raw_payload.
+    const isArchitect = lead.customerType === "arquitecto_interiorista";
     const baseInsert = {
       name: lead.name,
-      customer_type: lead.customerType,
+      customer_type: isArchitect ? "residencial" : lead.customerType,
       company: lead.company || null,
       phone: lead.phone,
       service: lead.service,
-      message: lead.message || null,
+      message:
+        [isArchitect ? "[Despacho de arquitectura / interiorismo]" : "", lead.message]
+          .filter(Boolean)
+          .join("\n") || null,
       source: lead.source,
       status: lead.status,
       raw_payload: lead,
@@ -217,10 +262,29 @@ export async function POST(request: Request) {
       if (fallbackError) throw fallbackError;
     }
 
-    return NextResponse.json({ ok: true, stored: true });
+    stored = true;
   } catch (error) {
     logApiError(requestId, "lead persistence failed", error);
-
-    return NextResponse.json({ ok: true, stored: false });
   }
+
+  // El correo avisa de cada prospecto y, si la base fallo, es su unico
+  // registro. Solo se responde exito si al menos uno de los dos salio: el
+  // visitante nunca ve "enviado" por un prospecto que se perdio.
+  const notified = await notifyNewLead({ ...notice, stored });
+
+  if (!notified) {
+    logApiError(requestId, "lead notification email failed", new Error(stored ? "stored, not notified" : "not stored, not notified"));
+  }
+
+  if (!stored && !notified) {
+    return NextResponse.json(
+      {
+        error: "No pudimos enviar tu solicitud. Escríbenos por WhatsApp al 33 1857 4884 y te atendemos de inmediato.",
+        requestId,
+      },
+      { status: 503 }
+    );
+  }
+
+  return NextResponse.json({ ok: true, stored, notified });
 }

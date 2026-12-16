@@ -113,10 +113,10 @@ export default async function BrandPage({ params }: Props) {
               Marcas
             </Link>
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded-lg bg-[#9E1B32] hover:bg-[#B91C3C] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>

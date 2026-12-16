@@ -200,6 +200,30 @@ Desde el 2026-11-26 (PR 38) el sitio mide visitas con GA4 (`G-KTWNZVD8G6`, propi
 - Variable en Vercel: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Preview y Producción). Al ser `NEXT_PUBLIC_`, cambiarla requiere un despliegue nuevo.
 - Verificación: `curl -s https://www.alfait.com.mx/ | grep -o 'gtag/js?id=G-[A-Z0-9]*'` debe devolver el ID; en `/login` no debe aparecer.
 
+## Prospectos del sitio: aviso por correo
+
+Desde el 2026-12-16 el portal ya no está en línea, así que la tabla `leads`
+deja de tener quien la revise. Cada prospecto manda un correo con
+`notifyNewLead()` (`lib/leadNotification.ts`, vía Resend):
+
+| Origen | Ruta | Cuándo avisa |
+| --- | --- | --- |
+| Formulario de diagnóstico y modales de cotización (marcas, portafolio) | `POST /api/leads` | Siempre. |
+| Simulador de audio | `POST /api/simulador-audio/verificar` | La primera vez que el visitante verifica su correo. |
+| Simulador de audio | `POST /api/simulador-audio/propuesta` | Cada vez que pide propuesta, con el resumen de su diseño. |
+
+- Destinatarios: `LEAD_NOTIFY_TO` (lista separada por comas); si no existe,
+  `VIGIA_BRIEF_TO`; si no, `leo@alfait.com.mx`. Remitente: `EMAIL_FROM`.
+- El correo trae un botón "Responder por WhatsApp" al número del prospecto.
+- `/api/leads` responde éxito solo si el prospecto quedó en la base **o** salió
+  el correo. Si fallan los dos responde 503 y pide escribir por WhatsApp: el
+  visitante nunca ve "enviado" por un prospecto perdido.
+- `leads_customer_type_check` no acepta `arquitecto_interiorista`: la API lo
+  guarda como `residencial` y deja el tipo real en el mensaje y en
+  `raw_payload`. Un interés fuera de la lista ya no se rechaza (los modales de
+  marcas y portafolio mandan textos propios y antes recibían 400): se guarda en
+  el mensaje.
+
 ## 6. Pendiente (fuera del código)
 
 Requiere acceso de Leo, no se puede hacer desde el repo:

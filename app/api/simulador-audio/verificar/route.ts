@@ -14,6 +14,7 @@ import {
   normalizeEmail,
   verificationCodeMatches,
 } from "@/lib/simuladorAudio/access";
+import { notifyNewLead } from "@/lib/leadNotification";
 import { ensureLeadForAccess } from "@/lib/simuladorAudio/leads";
 import { createSupabaseAdminClient } from "@/services/supabaseAdmin";
 
@@ -116,9 +117,36 @@ export async function POST(request: Request) {
 
     // Si el prospecto no se pudo crear, el acceso se concede igual: los datos
     // ya estan en simulator_access y se reintenta en la siguiente verificacion.
-    await ensureLeadForAccess(supabase, access).catch((error) =>
-      logApiError(requestId, "simulador-audio lead creation failed", error)
-    );
+    const isNewLead = !access.lead_id;
+    const leadId = await ensureLeadForAccess(supabase, access).catch((error) => {
+      logApiError(requestId, "simulador-audio lead creation failed", error);
+      return null;
+    });
+
+    // Aviso a ALFA la primera vez que el visitante entra. Los datos ya estan en
+    // simulator_access aunque el prospecto no se haya creado.
+    if (isNewLead) {
+      const attribution =
+        access.attribution && typeof access.attribution === "object"
+          ? (access.attribution as Record<string, unknown>)
+          : {};
+      const notified = await notifyNewLead({
+        origin: "Simulador de audio",
+        name: access.name,
+        phone: access.phone,
+        email: access.email,
+        service: "Entró al simulador de audio (verificó su correo)",
+        message: leadId
+          ? "Todavía no pide propuesta. Si la pide, llega otro aviso con su diseño."
+          : "El prospecto no se pudo crear en la tabla leads; sus datos quedaron en simulator_access.",
+        landingPage: typeof attribution.landing_page === "string" ? attribution.landing_page : null,
+        referrer: typeof attribution.referrer === "string" ? attribution.referrer : null,
+        stored: true,
+      });
+      if (!notified) {
+        logApiError(requestId, "simulador-audio lead notification failed", new Error("not notified"));
+      }
+    }
 
     const response = NextResponse.json({ ok: true });
     response.cookies.set(

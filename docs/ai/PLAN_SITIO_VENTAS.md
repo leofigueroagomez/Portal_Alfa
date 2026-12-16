@@ -110,6 +110,8 @@ Impacto: lo que se espera mover. Esfuerzo: S (horas), M (1–2 días), L (semana
 
 ### P0 — Que ningún prospecto se pierda (antes o junto con el apagado)
 
+> **Estado 2026-12-16:** P0-1, P0-2 y P0-3 implementados en la rama `claude/happy-noether-a3326f` (PR pendiente de merge). Hallazgo al implementar: los modales de cotización de `/marcas` y `/portafolio` recibían 400 siempre (interés fuera de la lista) y el tipo "Despacho de arquitectura" fallaba en la base por `leads_customer_type_check`; ambos corregidos. P0-4 queda en manos de Leo (GA4).
+
 | # | Cambio | Impacto | Esfuerzo |
 |---|---|---|---|
 | P0-1 | **Aviso inmediato de cada prospecto** desde `/api/leads` y `/api/simulador-audio/verificar` y `/propuesta`: correo a Leo con Resend (ya está configurado para el simulador), con nombre, teléfono, interés, mensaje, página de origen y un botón "Responder por WhatsApp" con el número del prospecto. Opcional después: WhatsApp a Leo. | Sin esto, cualquier mejora de conversión se desperdicia. | S |
