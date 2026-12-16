@@ -59,3 +59,4 @@ Ver indice completo en [`MODULE_INDEX.md`](./MODULE_INDEX.md).
 - [`GUIA_COTIZAR_GROKBOT.md`](./GUIA_COTIZAR_GROKBOT.md): cotizar desde el backend (GrokBot).
 - [`GUIA_COMMUNITY_MANAGER_GROKBOT.md`](./GUIA_COMMUNITY_MANAGER_GROKBOT.md): Community Manager de ALFA en Instagram y Facebook vía Graph API (GrokBot).
 - [`GUIA_SEO_GROKBOT.md`](./GUIA_SEO_GROKBOT.md): agente SEO de ALFA (Search Console, GA4, PageSpeed, propuestas y PRs) (GrokBot).
+- [`PLAN_SITIO_VENTAS.md`](./PLAN_SITIO_VENTAS.md): auditoría del sitio público y plan priorizado para generar ventas (2026-12-16, propuesta sin aprobar).

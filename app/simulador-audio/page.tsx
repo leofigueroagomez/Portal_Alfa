@@ -119,7 +119,7 @@ export default async function SimuladorAudioPage() {
       ? { href: "/dashboard", label: "Volver a ALFA OS" }
       : viewer?.kind === "portal"
         ? { href: "/portal", label: "Volver a mi portal" }
-        : { href: "/login", label: "Portal ALFA OS" };
+        : { href: "/", label: "Inicio" };
 
   return (
     <main className="min-h-screen bg-[#0A0A0C] text-white">

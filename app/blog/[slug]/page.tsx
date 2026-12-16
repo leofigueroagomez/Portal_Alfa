@@ -187,10 +187,10 @@ export default async function BlogPostPage({ params }: Props) {
             </a>
 
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded-lg bg-[#7A1F2B] hover:bg-[#5A1320] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>
@@ -693,9 +693,6 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
             <Link href="/servicios/iluminacion" className="hover:text-zinc-300 transition">
               Iluminación
-            </Link>
-            <Link href="/alfa-os" className="hover:text-zinc-300 transition">
-              ALFA OS
             </Link>
             <Link href="/aviso-de-privacidad" className="hover:text-zinc-300 transition">
               Aviso de Privacidad

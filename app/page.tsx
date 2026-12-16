@@ -39,7 +39,7 @@ const organizationJsonLd = {
   ...buildLocalBusinessJsonLd({
     pageUrl: siteUrl,
     description:
-      "Integración tecnológica premium llave en mano: audio de alta fidelidad, redes empresariales, videovigilancia CCTV, control de acceso y automatización con seguimiento vía ALFA OS.",
+      "Integración tecnológica premium llave en mano: audio de alta fidelidad, redes empresariales, videovigilancia CCTV, control de acceso y automatización en Guadalajara y Zapopan.",
   }),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -93,16 +93,6 @@ const organizationJsonLd = {
           url: `${siteUrl}/servicios/control-de-acceso`,
           description:
             "Sistemas de control de accesos vehiculares y peatonales para residencias y empresas.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "ALFA OS - Seguimiento de Proyectos",
-          url: `${siteUrl}/alfa-os`,
-          description:
-            "Plataforma centralizada de seguimiento en tiempo real, evidencias y soporte para clientes.",
         },
       },
     ],

@@ -81,10 +81,10 @@ export default async function MarcasPage() {
               Iluminación
             </Link>
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded-lg bg-[#9E1B32] hover:bg-[#B91C3C] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition"
             >
-              Portal ALFA OS
+              Cotizar
             </Link>
           </div>
         </div>

@@ -239,10 +239,10 @@ export default function LutronGuadalajaraPage() {
               Catálogo Lutron
             </Link>
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded bg-[#7A1F2B] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#5A1320]"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>

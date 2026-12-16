@@ -42,10 +42,10 @@ export default function SeoContentPage({
               Inicio
             </Link>
             <Link
-              href="/login"
+              href="/#diagnostico"
               className="rounded bg-[#7A1F2B] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#5A1320]"
             >
-              Portal
+              Cotizar
             </Link>
           </div>
         </div>
@@ -112,9 +112,6 @@ export default function SeoContentPage({
             </Link>
             <Link href="/servicios/cctv" className="hover:text-zinc-300 transition">
               CCTV
-            </Link>
-            <Link href="/alfa-os" className="hover:text-zinc-300 transition">
-              ALFA OS
             </Link>
             <Link href="/aviso-de-privacidad" className="hover:text-zinc-300 transition">
               Aviso de Privacidad

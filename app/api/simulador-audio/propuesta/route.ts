@@ -6,6 +6,7 @@ import {
   summarizeAssistant,
 } from "@/lib/simuladorAudio/assistant";
 import { sanitizeDesign, summarizeDesign } from "@/lib/simuladorAudio/design";
+import { notifyNewLead } from "@/lib/leadNotification";
 import { ensureLeadForAccess } from "@/lib/simuladorAudio/leads";
 import { createSupabaseAdminClient } from "@/services/supabaseAdmin";
 
@@ -136,6 +137,25 @@ export async function POST(request: Request) {
       .from("simulator_access")
       .update({ last_seen_at: nowIso })
       .eq("id", access.id);
+
+    const notified = await notifyNewLead({
+      origin: "Simulador de audio · pidió propuesta",
+      name: access.name,
+      phone: access.phone,
+      email: access.email,
+      customerType: projectType,
+      service: "Propuesta de audio a partir de su diseño",
+      // El mensaje de leads se corta en 2000 caracteres; el correo lleva el
+      // resumen completo y la nota del cliente.
+      message: [summary, note ? `Nota del cliente: ${note}` : ""]
+        .filter(Boolean)
+        .join("\n\n")
+        .slice(0, 12000),
+      stored: true,
+    });
+    if (!notified) {
+      logApiError(requestId, "simulador-audio propuesta notification failed", new Error("not notified"));
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {
