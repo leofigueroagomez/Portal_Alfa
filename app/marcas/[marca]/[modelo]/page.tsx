@@ -6,20 +6,20 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
-  ShieldCheck,
-  Sparkles,
   ArrowRight,
+  MapPin,
   Phone,
-  Layers,
   Wrench,
 } from "lucide-react";
+import CatalogQuoteBar from "@/components/CatalogQuoteBar";
+import WhatsAppLeadButton from "@/components/WhatsAppLeadButton";
 import {
   getPublicProductBySlug,
   getRelatedCatalogProducts,
   generateProductJsonLd,
   generateCatalogBreadcrumbJsonLd,
 } from "@/lib/catalog";
-import { brandFallbackHighlights } from "@/lib/catalogBrandUi";
+import { brandCityLanding, brandFallbackHighlights } from "@/lib/catalogBrandUi";
 import { catalogProductTitle } from "@/lib/seoTitle";
 import ProductQuoteModal from "./ProductQuoteModal";
 import ProductDetailImage from "./ProductDetailImage";
@@ -96,6 +96,11 @@ export default async function ProductDetailPage({ params }: Props) {
     4
   );
 
+  const cityLanding = brandCityLanding(product.brand_slug);
+  const engineeringWhatsappUrl = `https://wa.me/523318574884?text=${encodeURIComponent(
+    `Hola ALFA, estoy viendo el modelo ${product.brand_name} ${product.model} y me gustaría asesoría de ingeniería para confirmar compatibilidad y cantidad para mi proyecto.`
+  )}`;
+
   const productJsonLd = generateProductJsonLd(product, siteUrl);
   const breadcrumbJsonLd = generateCatalogBreadcrumbJsonLd([
     { name: "Inicio", url: siteUrl },
@@ -105,7 +110,7 @@ export default async function ProductDetailPage({ params }: Props) {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#0A0A0C] text-white">
+    <main className="min-h-screen bg-[#0A0A0C] text-white pb-24 md:pb-0">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -275,6 +280,42 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               ))}
             </div>
+
+            {/* Contextual Engineering Advisory Banner */}
+            <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-[#16161C] via-[#141418] to-[#1A1115] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="max-w-2xl space-y-2">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#E07A8B]">
+                  <Wrench className="h-3.5 w-3.5" />
+                  Asesoría de Ingeniería sin Costo
+                </p>
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-white">
+                  ¿No estás seguro si {product.model} es el modelo adecuado para tu espacio?
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">
+                  Un ingeniero de ALFA valida compatibilidad, cantidad de equipos y arquitectura completa para tu residencia o empresa antes de que compres.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <WhatsAppLeadButton
+                  href={engineeringWhatsappUrl}
+                  service={`catalog_engineering_${product.brand_slug}`}
+                  placement="product_specs_advisory"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#9E1B32] hover:bg-[#B91C3C] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition shadow-lg shadow-[#9E1B32]/20"
+                >
+                  <Phone className="h-4 w-4" />
+                  Consultar con un ingeniero
+                </WhatsAppLeadButton>
+                {cityLanding && (
+                  <Link
+                    href={cityLanding.href}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-5 py-3 text-xs font-semibold text-zinc-200 transition"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#E07A8B]" />
+                    <span>Instalación en Guadalajara</span>
+                  </Link>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Related / Complementary Products */}
@@ -338,6 +379,8 @@ export default async function ProductDetailPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      <CatalogQuoteBar offsetForMobileSticky />
     </main>
   );
 }

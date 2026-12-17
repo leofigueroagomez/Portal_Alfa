@@ -3,14 +3,19 @@ import { SITE_URL } from "@/lib/siteUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ShieldCheck, Sparkles, Phone, FileCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, ShieldCheck, Sparkles, Phone } from "lucide-react";
+import WhatsAppLeadButton from "@/components/WhatsAppLeadButton";
 import {
   getPublicBrandBySlug,
   getPublicBrandProducts,
   generateBrandJsonLd,
   generateCatalogBreadcrumbJsonLd,
 } from "@/lib/catalog";
-import { brandLineLabel, brandAdvisoryCopy } from "@/lib/catalogBrandUi";
+import {
+  brandLineLabel,
+  brandAdvisoryCopy,
+  brandCityLanding,
+} from "@/lib/catalogBrandUi";
 import { brandedTitle } from "@/lib/seoTitle";
 import BrandCatalogClient from "./BrandCatalogClient";
 
@@ -68,6 +73,7 @@ export default async function BrandPage({ params }: Props) {
 
   const products = await getPublicBrandProducts(brand.slug);
   const lineLabel = brandLineLabel(brand.slug);
+  const cityLanding = brandCityLanding(brand.slug);
 
   const brandJsonLd = generateBrandJsonLd(brand, siteUrl);
   const breadcrumbJsonLd = generateCatalogBreadcrumbJsonLd([
@@ -178,19 +184,31 @@ export default async function BrandPage({ params }: Props) {
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
                 {brandAdvisoryCopy(brand.slug)}
               </p>
-              <a
+              <WhatsAppLeadButton
                 href={`https://wa.me/523318574884?text=${encodeURIComponent(
                   `Hola ALFA, me interesa asesoría y cotización para un proyecto con sistemas ${brand.name}${
                     lineLabel ? ` (${lineLabel})` : ""
                   }.`
                 )}`}
-                target="_blank"
-                rel="noreferrer"
+                service={`catalog_${brand.slug}`}
+                placement="brand_hero_card"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#9E1B32] hover:bg-[#B91C3C] py-3 text-xs font-semibold uppercase tracking-wider text-white transition shadow-lg shadow-[#9E1B32]/20"
               >
                 <Phone className="h-4 w-4" />
                 Hablar con un Especialista
-              </a>
+              </WhatsAppLeadButton>
+              {cityLanding && (
+                <Link
+                  href={cityLanding.href}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[11px] font-semibold text-zinc-200 transition hover:border-[#9E1B32]/50 hover:text-white"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-[#E07A8B] shrink-0" />
+                    {cityLanding.label}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#E07A8B] shrink-0" />
+                </Link>
+              )}
             </div>
           </div>
         </div>
