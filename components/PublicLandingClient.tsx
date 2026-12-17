@@ -1381,6 +1381,14 @@ export default function PublicLanding() {
               </li>
               <li>
                 <Link
+                  href="/hikvision-guadalajara"
+                  className="transition hover:text-white"
+                >
+                  Hikvision en Guadalajara
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/servicios/control-de-acceso"
                   className="transition hover:text-white"
                 >

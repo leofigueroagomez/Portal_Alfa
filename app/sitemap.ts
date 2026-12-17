@@ -39,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      // Landing de ciudad: objetivo "Hikvision Guadalajara" / "cámaras Hikvision Zapopan".
+      url: `${baseUrl}/hikvision-guadalajara`,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/servicios/audio-video`,
       changeFrequency: "monthly",
       priority: 0.9,
