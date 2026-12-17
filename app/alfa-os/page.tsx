@@ -3,10 +3,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ClipboardCheck, Camera, FileStack, Wrench, Shield, Lock, Phone } from "lucide-react";
 import FaqAccordion, { FaqItem } from "@/components/FaqAccordion";
+import LocalBusinessJsonLd from "@/components/LocalBusinessJsonLd";
 import WhatsAppLeadButton from "@/components/WhatsAppLeadButton";
+import { SITE_URL } from "@/lib/siteUrl";
+
+const pageUrl = `${SITE_URL}/alfa-os`;
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "ALFA OS", item: pageUrl },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "ALFA OS | Seguimiento Transparente de Proyectos Tecnológicos",
+  title: { absolute: "ALFA OS | Seguimiento Transparente de Proyectos Tecnológicos" },
   description:
     "Conoce ALFA OS: la plataforma exclusiva de ALFA que te brinda visibilidad en tiempo real, evidencias fotográficas, documentos y soporte centralizado en cada proyecto.",
   alternates: {
@@ -85,6 +98,14 @@ const faqItems: FaqItem[] = [
 export default function AlfaOsPage() {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white">
+      <LocalBusinessJsonLd
+        pageUrl={pageUrl}
+        description="ALFA OS: plataforma exclusiva de seguimiento en tiempo real, evidencias fotográficas, documentación y soporte postventa para proyectos tecnológicos en Guadalajara y Zapopan."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative min-h-[88vh] overflow-hidden bg-[#0A0A0A]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(184,74,90,0.28),transparent_35%),radial-gradient(circle_at_80%_80%,rgba(122,31,43,0.3),transparent_40%)]" />

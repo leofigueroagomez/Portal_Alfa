@@ -3,21 +3,25 @@ import { SITE_URL } from "@/lib/siteUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles, ShieldCheck } from "lucide-react";
-import { getPublicBrands, getPublicBrandProducts } from "@/lib/catalog";
+import {
+  getPublicBrands,
+  getPublicBrandProducts,
+  generateCatalogBreadcrumbJsonLd,
+} from "@/lib/catalog";
 
 const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
-  title: { absolute: "Marcas y Sistemas de Automatización de Lujo en México | ALFA" },
+  title: { absolute: "Marcas Oficiales: Lutron, Ubiquiti UniFi, Hikvision y Sonos | ALFA México" },
   description:
-    "Distribución, especificación e integración oficial de las marcas líderes en control de iluminación, audio de alta fidelidad y automatización residencial: Lutron, Sonos, Shelly y más.",
+    "Distribución, especificación e integración oficial de marcas líderes en Guadalajara y México: Lutron RadioRA 3, Ubiquiti UniFi Wi-Fi 7, Hikvision ColorVu/AcuSense, Sonos y Tiandy.",
   alternates: {
     canonical: "/marcas",
   },
   openGraph: {
-    title: "Marcas Oficiales y Equipamiento High End | ALFA",
+    title: "Marcas Oficiales: Lutron, Ubiquiti UniFi, Hikvision y Sonos | ALFA",
     description:
-      "Catálogo oficial de marcas premium integradas por ALFA con garantía directa y respaldo de ingeniería.",
+      "Catálogo oficial de marcas premium integradas por ALFA con garantía directa en México y respaldo de ingeniería ALFA OS.",
     url: `${siteUrl}/marcas`,
     siteName: "ALFA High End Services",
     type: "website",
@@ -37,8 +41,33 @@ export default async function MarcasPage() {
       ? "md:grid-cols-2 max-w-5xl"
       : "md:grid-cols-1 lg:grid-cols-1 max-w-2xl";
 
+  const breadcrumbJsonLd = generateCatalogBreadcrumbJsonLd([
+    { name: "Inicio", url: siteUrl },
+    { name: "Marcas", url: `${siteUrl}/marcas` },
+  ]);
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Marcas Oficiales Distribuidas e Integradas por ALFA",
+    itemListElement: brands.map((brand, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: brand.name,
+      url: `${siteUrl}/marcas/${brand.slug}`,
+    })),
+  };
+
   return (
     <main className="min-h-screen bg-[#0A0A0C] text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       {/* Header Bar */}
       <header className="border-b border-white/10 px-5 py-6 sm:px-8 lg:px-12 bg-black/60 backdrop-blur-md sticky top-0 z-50">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
