@@ -98,6 +98,11 @@ landing de ciudad. **No usarlo** en portal, ALFA OS ni rutas administrativas.
   y `FAQPage`), esta enlazada desde el footer de la landing y desde
   `/servicios/redes`, conecta con `/marcas/unifi` y esta dada de alta en
   `app/sitemap.ts`.
+- `app/hikvision-guadalajara/page.tsx` ataca "Hikvision Guadalajara" /
+  "camaras Hikvision Zapopan". Sigue el mismo esquema de JSON-LD
+  (`LocalBusiness`, `Service`, `BreadcrumbList` y `FAQPage`), esta enlazada
+  desde el footer de la landing y desde `/servicios/cctv`, conecta con
+  `/marcas/hikvision` y esta dada de alta en `app/sitemap.ts`.
 
 ### Titulos: usar `absolute`
 
