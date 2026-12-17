@@ -35,7 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       // Landing de ciudad: objetivo "UniFi Guadalajara" / "Ubiquiti Zapopan".
       url: `${baseUrl}/unifi-guadalajara`,
-      lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
