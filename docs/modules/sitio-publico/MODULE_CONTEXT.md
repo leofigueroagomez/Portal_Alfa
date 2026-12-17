@@ -86,13 +86,18 @@ solo negocio y no como negocios distintos por pagina.
 Va solo en paginas publicas de marketing: home, las 5 de `/servicios/*` y la
 landing de ciudad. **No usarlo** en portal, ALFA OS ni rutas administrativas.
 
-### Landing de ciudad
+### Landings de ciudad
 
-`app/lutron-guadalajara/page.tsx` ataca "Lutron Guadalajara" / "Lutron Zapopan".
-Ademas del `LocalBusiness` lleva JSON-LD `Service`, `BreadcrumbList` y `FAQPage`
-(este ultimo lo emite `FaqAccordion`). Esta enlazada desde el footer de la
-landing y desde `/servicios/iluminacion` para que no quede huerfana, y esta dada
-de alta en `app/sitemap.ts`.
+- `app/lutron-guadalajara/page.tsx` ataca "Lutron Guadalajara" / "Lutron Zapopan".
+  Ademas del `LocalBusiness` lleva JSON-LD `Service`, `BreadcrumbList` y `FAQPage`
+  (este ultimo lo emite `FaqAccordion`). Esta enlazada desde el footer de la
+  landing y desde `/servicios/iluminacion` para que no quede huerfana, y esta dada
+  de alta en `app/sitemap.ts`.
+- `app/unifi-guadalajara/page.tsx` ataca "UniFi Guadalajara" / "Ubiquiti Zapopan".
+  Sigue el mismo esquema de JSON-LD (`LocalBusiness`, `Service`, `BreadcrumbList`
+  y `FAQPage`), esta enlazada desde el footer de la landing y desde
+  `/servicios/redes`, conecta con `/marcas/unifi` y esta dada de alta en
+  `app/sitemap.ts`.
 
 ### Titulos: usar `absolute`
 
