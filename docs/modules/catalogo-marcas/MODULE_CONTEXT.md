@@ -23,7 +23,9 @@ El objetivo de esta sección pública (`/marcas`, `/marcas/[marca]`, `/marcas/[m
 - **Prohibido:** No inventar marcas "placeholder" ni activar marcas sin catálogo cargado (por ejemplo, Shelly se encuentra inactiva hasta que se proporcione su catálogo oficial de productos).
 - **Marcas Activas Actualmente:**
   - **Lutron** (`/marcas/lutron`): 67 productos oficiales del ecosistema RadioRA 3.
+  - **Ubiquiti UniFi** (`/marcas/unifi`): 63 modelos oficiales curados (Access Points Wi-Fi 7/6, Cloud Gateways 10G, switches PoE++ Capa 3, UniFi Protect 4K/AI y UniFi Access/UPS), generados desde el catálogo oficial de SYSCOM **sin exponer precios ni costos**, con imágenes locales optimizadas `.webp` en `public/catalog/unifi/`.
   - **Sonos** (`/marcas/sonos`): 32 modelos oficiales (teatro en casa, bocinas Era, subwoofers, portátiles, Sonos Amp/Port, Sonos Architectural, accesorios). Catálogo cargado desde la lista de precios oficial de distribuidor (`SONOS LP Abril 2025`), **sin exponer precios**. Ver imágenes pendientes en `public/catalog/sonos/`.
+  - **Hikvision** (`/marcas/hikvision`) y **Tiandy** (`/marcas/tiandy`): catálogos de videovigilancia y control de acceso en `lib/catalogData/hikvision.ts` y `lib/catalogData/tiandy.ts`.
 
 ---
 

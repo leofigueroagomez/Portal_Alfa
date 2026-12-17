@@ -81,7 +81,14 @@ export async function getPublicBrands(): Promise<Brand[]> {
       .order("name", { ascending: true });
 
     if (!error && data && data.length > 0) {
-      return data as Brand[];
+      const dbBrands = data as Brand[];
+      const existingSlugs = new Set(dbBrands.map((b) => b.slug.toLowerCase()));
+      const staticExtras = STATIC_BRANDS.filter(
+        (b) => b.is_active && !existingSlugs.has(b.slug.toLowerCase())
+      );
+      return [...dbBrands, ...staticExtras].sort(
+        (a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name)
+      );
     }
   } catch (err) {
     console.error("[getPublicBrands] Error fetching brands, using fallback:", err);

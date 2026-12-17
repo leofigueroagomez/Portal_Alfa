@@ -26,6 +26,8 @@ export function brandAdvisoryCopy(slug: string): string {
     case "hikvision":
     case "tiandy":
       return "Te asesoramos con el diseño del sistema: número de cámaras, cobertura por zona, resolución, grabador y almacenamiento, sin costo.";
+    case "unifi":
+      return "Te asesoramos con la arquitectura completa de tu red UniFi: mapa de cobertura Wi-Fi 7, switches PoE, gateways, VLANs y respaldo, sin costo.";
     default:
       return "Te asesoramos con la selección de equipos y la ingeniería del proyecto sin costo.";
   }
@@ -42,6 +44,8 @@ export function brandSearchPlaceholder(slug: string, name: string): string {
       return "Buscar por modelo (ej. DS-2CD2047G3, ColorVu, AcuSense, NVR)...";
     case "tiandy":
       return "Buscar por modelo (ej. TC-C321N, ColorMaker, Starlight, NVR)...";
+    case "unifi":
+      return "Buscar por modelo (ej. U7 Pro Max, UDM Pro Max, UCG Fiber, USW Pro Max)...";
     default:
       return `Buscar por modelo o nombre en el catálogo ${name}...`;
   }
@@ -58,6 +62,8 @@ export function brandLeadInterest(slug: string): string {
       return "Videovigilancia y CCTV (Hikvision)";
     case "tiandy":
       return "Videovigilancia y CCTV (Tiandy)";
+    case "unifi":
+      return "Redes, WiFi y Cableado (Ubiquiti UniFi)";
     default:
       return "Integración y automatización premium";
   }
@@ -85,6 +91,11 @@ export function brandFallbackHighlights(slug: string): string[] {
       return [
         "Monitoreo remoto y grabación continua",
         "Ingeniería, instalación y soporte ALFA OS",
+      ];
+    case "unifi":
+      return [
+        "Gestión centralizada en UniFi OS sin licencias recurrentes",
+        "Diseño de red, configuración VLAN/Wi-Fi y soporte ALFA OS",
       ];
     default:
       return [

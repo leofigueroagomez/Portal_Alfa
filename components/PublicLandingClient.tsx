@@ -1365,6 +1365,14 @@ export default function PublicLanding() {
               </li>
               <li>
                 <Link
+                  href="/unifi-guadalajara"
+                  className="transition hover:text-white"
+                >
+                  UniFi en Guadalajara
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/servicios/cctv"
                   className="transition hover:text-white"
                 >

@@ -1,8 +1,44 @@
 import { Brand, CatalogProduct } from "./catalog";
 import { HIKVISION_CATALOG_PRODUCTS } from "./catalogData/hikvision";
 import { TIANDY_CATALOG_PRODUCTS } from "./catalogData/tiandy";
+import { UNIFI_CATALOG_PRODUCTS } from "./catalogData/unifi";
 
 export const STATIC_BRANDS: Brand[] = [
+  {
+    id: 5,
+    name: "Ubiquiti UniFi",
+    slug: "unifi",
+    tagline: "Redes Wi-Fi 7, Cloud Gateways, Switches PoE, Protect y Access",
+    description:
+      "Ecosistema unificado de infraestructura de red de grado empresarial y residencial de alto nivel. Access Points Wi-Fi 7 y Wi-Fi 6 de alta densidad, Cloud Gateways 10G (Dream Machine Pro Max, UCG Fiber), switches PoE++ Capa 3 con Etherlighting, videovigilancia UniFi Protect 4K con IA y control de acceso UniFi Access, sin licencias recurrentes.",
+    logo_url: "/logos/brands/ubiquiti.png",
+    hero_image_url: "/projects/rack-panduit.jpeg",
+    website_url: "https://ui.com",
+    origin_country: "Estados Unidos",
+    focus_areas: [
+      "Wi-Fi 7 y Wi-Fi 6",
+      "Cloud Gateways 10G",
+      "Switches PoE++ Capa 3",
+      "UniFi Protect 4K AI",
+      "UniFi Access y UPS",
+    ],
+    authorized_partner_tier: "Integrador Especializado en Redes UniFi",
+    seo_title:
+      "Ubiquiti UniFi México | Wi-Fi 7, Switches PoE, Gateways y Protect | ALFA",
+    seo_description:
+      "Diseño, suministro e instalación de sistemas Ubiquiti UniFi en Guadalajara, Zapopan y todo México: Access Points Wi-Fi 7, Dream Machine Pro Max, switches PoE++ Capa 3, UniFi Protect y Access.",
+    seo_keywords: [
+      "Ubiquiti UniFi Mexico",
+      "UniFi Guadalajara",
+      "instalador UniFi Guadalajara",
+      "Ubiquiti WiFi 7 Mexico",
+      "UniFi Dream Machine Pro Max",
+      "UniFi switches PoE",
+      "UniFi Protect Guadalajara",
+    ],
+    is_active: true,
+    sort_order: 2,
+  },
   {
     id: 3,
     name: "Hikvision",
@@ -4903,6 +4939,7 @@ const LUTRON_SONOS_CATALOG_PRODUCTS: CatalogProduct[] = [
 
 export const STATIC_CATALOG_PRODUCTS: CatalogProduct[] = [
   ...LUTRON_SONOS_CATALOG_PRODUCTS,
+  ...UNIFI_CATALOG_PRODUCTS,
   ...HIKVISION_CATALOG_PRODUCTS,
   ...TIANDY_CATALOG_PRODUCTS,
 ];

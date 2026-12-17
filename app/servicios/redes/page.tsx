@@ -320,6 +320,23 @@ export default function RedesPage() {
               </div>
             ))}
           </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/marcas/unifi"
+              className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#7A1F2B] transition hover:border-[#7A1F2B]/40 hover:text-[#5A1320]"
+            >
+              <span>Ver catálogo Ubiquiti UniFi</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/unifi-guadalajara"
+              className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#7A1F2B] transition hover:border-[#7A1F2B]/40 hover:text-[#5A1320]"
+            >
+              <span>Instalación UniFi en Guadalajara</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
