@@ -104,3 +104,28 @@ export function brandFallbackHighlights(slug: string): string[] {
       ];
   }
 }
+
+/** Landing local de Guadalajara/Zapopan asociada a la marca (si existe). */
+export function brandCityLanding(
+  slug: string
+): { href: string; label: string } | null {
+  switch (slug) {
+    case "lutron":
+      return {
+        href: "/lutron-guadalajara",
+        label: "Instalación Lutron en Guadalajara y Zapopan",
+      };
+    case "unifi":
+      return {
+        href: "/unifi-guadalajara",
+        label: "Instalación Ubiquiti UniFi en Guadalajara y Zapopan",
+      };
+    case "hikvision":
+      return {
+        href: "/hikvision-guadalajara",
+        label: "Instalación Hikvision en Guadalajara y Zapopan",
+      };
+    default:
+      return null;
+  }
+}

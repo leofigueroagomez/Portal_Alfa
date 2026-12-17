@@ -3,9 +3,12 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, SlidersHorizontal, ArrowRight, ShieldCheck, Check, Sparkles } from "lucide-react";
+import { Search, ArrowRight, Check, ClipboardPlus } from "lucide-react";
+import CatalogQuoteBar from "@/components/CatalogQuoteBar";
+import WhatsAppLeadButton from "@/components/WhatsAppLeadButton";
 import { Brand, CatalogProduct } from "@/lib/catalog";
 import { brandLineLabel, brandSearchPlaceholder } from "@/lib/catalogBrandUi";
+import { useCatalogQuoteList } from "@/lib/catalogQuoteList";
 
 type Props = {
   brand: Brand;
@@ -51,6 +54,7 @@ function buildCategoryTabs(brand: Brand, products: CatalogProduct[]): CategoryTa
 export default function BrandCatalogClient({ brand, products }: Props) {
   const [search, setSearch] = useState("");
   const [selectedTab, setSelectedTab] = useState("all");
+  const { items: quoteItems, addItem } = useCatalogQuoteList();
 
   const categoryTabs = useMemo(() => buildCategoryTabs(brand, products), [brand, products]);
   const lineLabel = brandLineLabel(brand.slug);
@@ -299,20 +303,49 @@ export default function BrandCatalogClient({ brand, products }: Props) {
                     <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                   </Link>
 
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex w-full items-center justify-center rounded-lg bg-[#9E1B32] hover:bg-[#B91C3C] py-2 text-[11px] font-semibold uppercase tracking-wider text-white transition shadow-sm"
-                  >
-                    Cotizar este modelo
-                  </a>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => addItem(product, 1)}
+                      className={`flex items-center justify-center gap-1 rounded-lg border py-2 text-[11px] font-semibold uppercase tracking-wider transition ${
+                        quoteItems.some((i) => i.slug === product.slug)
+                          ? "border-[#1F7A4D]/50 bg-[#1F7A4D]/15 text-[#8CE0B6]"
+                          : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white"
+                      }`}
+                    >
+                      {(() => {
+                        const found = quoteItems.find((i) => i.slug === product.slug);
+                        return found ? (
+                          <>
+                            <Check className="h-3 w-3 shrink-0" />
+                            <span>Lista ({found.qty})</span>
+                          </>
+                        ) : (
+                          <>
+                            <ClipboardPlus className="h-3 w-3 shrink-0 text-[#E07A8B]" />
+                            <span>+ Lista</span>
+                          </>
+                        );
+                      })()}
+                    </button>
+
+                    <WhatsAppLeadButton
+                      href={whatsappUrl}
+                      service={`catalog_${brand.slug}`}
+                      placement="brand_catalog_card"
+                      className="flex items-center justify-center rounded-lg bg-[#9E1B32] hover:bg-[#B91C3C] py-2 text-[11px] font-semibold uppercase tracking-wider text-white transition shadow-sm"
+                    >
+                      Cotizar
+                    </WhatsAppLeadButton>
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
       )}
+
+      <CatalogQuoteBar />
     </div>
   );
 }
