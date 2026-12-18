@@ -1,5 +1,6 @@
 import { Brand, CatalogProduct } from "./catalog";
 import { HIKVISION_CATALOG_PRODUCTS } from "./catalogData/hikvision";
+import { ROBOTS_CATALOG_PRODUCTS } from "./catalogData/robots";
 import { TIANDY_CATALOG_PRODUCTS } from "./catalogData/tiandy";
 import { UNIFI_CATALOG_PRODUCTS } from "./catalogData/unifi";
 
@@ -173,6 +174,154 @@ export const STATIC_BRANDS: Brand[] = [
     ],
     is_active: true,
     sort_order: 1,
+  },
+  {
+    id: 6,
+    name: "Keenon Robotics",
+    slug: "keenon",
+    tagline: "Robots meseros, de entrega y de limpieza",
+    description: "Robots de servicio para restaurantes, hoteles y edificios. Llevan platillos a la mesa, entregan en habitaciones, limpian pisos y mueven carga entre áreas, para que tu equipo dedique su tiempo a las personas.",
+    logo_url: null,
+    hero_image_url: null,
+    website_url: "https://www.keenon.com",
+    origin_country: "China",
+    focus_areas: [
+      "Robots meseros",
+      "Entrega en hoteles",
+      "Limpieza profesional",
+      "Transporte de carga"
+    ],
+    authorized_partner_tier: "Integración de robótica de servicio",
+    seo_title: "Robots Keenon México: meseros, entrega y limpieza | ALFA",
+    seo_description: "Robots Keenon para restaurantes, hoteles y edificios en México: DINERBOT, BUTLERBOT y robots de limpieza. Asesoría, puesta en marcha y capacitación con ALFA.",
+    seo_keywords: [
+      "Keenon México",
+      "robot mesero México",
+      "DINERBOT T10",
+      "robots para restaurantes",
+      "robots para hoteles",
+      "Keenon Guadalajara"
+    ],
+    is_active: true,
+    sort_order: 6
+  },
+  {
+    id: 7,
+    name: "Pudu Robotics",
+    slug: "pudu",
+    tagline: "Robots de limpieza, carga y jardinería",
+    description: "Robots autónomos para limpiar grandes superficies, transportar carga de hasta 2 toneladas y mantener áreas verdes. Pensados para plazas, hospitales, naves industriales, campus y clubes.",
+    logo_url: null,
+    hero_image_url: null,
+    website_url: "https://www.pudurobotics.com",
+    origin_country: "China",
+    focus_areas: [
+      "Limpieza profesional",
+      "Transporte de carga",
+      "Jardinería autónoma"
+    ],
+    authorized_partner_tier: "Integración de robótica de servicio",
+    seo_title: "Robots Pudu México: limpieza, carga y jardinería | ALFA",
+    seo_description: "Robots Pudu en México: limpieza autónoma CC1, BG1 y MT1, transporte industrial T300 y T600 y robots podadores. Asesoría y puesta en marcha con ALFA.",
+    seo_keywords: [
+      "Pudu Robotics México",
+      "robot de limpieza industrial",
+      "Pudu CC1 Pro",
+      "robot barredor",
+      "robot podador comercial",
+      "Pudu Guadalajara"
+    ],
+    is_active: true,
+    sort_order: 7
+  },
+  {
+    id: 8,
+    name: "Unitree Robotics",
+    slug: "unitree",
+    tagline: "Humanoides y robots de cuatro patas",
+    description: "Los robots que todos se detienen a ver. Humanoides para ferias, lanzamientos e investigación, y cuadrúpedos que recorren e inspeccionan instalaciones.",
+    logo_url: null,
+    hero_image_url: null,
+    website_url: "https://www.unitree.com",
+    origin_country: "China",
+    focus_areas: [
+      "Robots humanoides",
+      "Robots cuadrúpedos",
+      "Inspección",
+      "Educación e investigación"
+    ],
+    authorized_partner_tier: "Integración de robótica avanzada",
+    seo_title: "Unitree México: robots humanoides y perros robot | ALFA",
+    seo_description: "Robots Unitree en México: humanoides G1, R1 y H2, y cuadrúpedos Go2, A2 y B2 para eventos, inspección, universidades e investigación. Cotiza con ALFA.",
+    seo_keywords: [
+      "Unitree México",
+      "robot humanoide México",
+      "perro robot",
+      "Unitree G1",
+      "Unitree Go2",
+      "Unitree Guadalajara"
+    ],
+    is_active: true,
+    sort_order: 8
+  },
+  {
+    id: 9,
+    name: "Dobot",
+    slug: "dobot",
+    tagline: "Brazos colaborativos para producir con precisión",
+    description: "Brazos robóticos de 500 gramos a 30 kilos de carga para ensamblar, empacar, soldar y paletizar, además de estaciones completas listas para integrarse a tu línea.",
+    logo_url: null,
+    hero_image_url: null,
+    website_url: "https://www.dobot-robots.com",
+    origin_country: "China",
+    focus_areas: [
+      "Brazos colaborativos",
+      "Paletizado",
+      "Soldadura",
+      "Café robótico"
+    ],
+    authorized_partner_tier: "Integración de robótica colaborativa",
+    seo_title: "Dobot México: cobots, paletizado y soldadura | ALFA",
+    seo_description: "Brazos colaborativos Dobot en México para ensamble, empaque, soldadura y paletizado. Serie CR de 3 a 30 kg y estaciones completas. Asesoría con ALFA.",
+    seo_keywords: [
+      "Dobot México",
+      "cobots México",
+      "brazo robótico colaborativo",
+      "paletizador robótico",
+      "robot de soldadura",
+      "Dobot Guadalajara"
+    ],
+    is_active: true,
+    sort_order: 9
+  },
+  {
+    id: 10,
+    name: "Hikrobot",
+    slug: "hikrobot",
+    tagline: "Robots móviles y montacargas autónomos para almacén",
+    description: "Robots que llevan el rack a la persona y montacargas que trabajan sin conductor. Para almacenes, centros de distribución y plantas que necesitan mover de 400 kilos a 3 toneladas.",
+    logo_url: null,
+    hero_image_url: null,
+    website_url: "https://www.hikrobotics.com",
+    origin_country: "China",
+    focus_areas: [
+      "Robots móviles AMR",
+      "Montacargas autónomos",
+      "Surtido de almacén"
+    ],
+    authorized_partner_tier: "Integración de robótica logística",
+    seo_title: "Hikrobot México: robots AMR y montacargas autónomos | ALFA",
+    seo_description: "Robots móviles Hikrobot en México para almacenes y plantas: AMR de 400 kg a 1.5 toneladas y montacargas autónomos de hasta 3 toneladas. Cotiza con ALFA.",
+    seo_keywords: [
+      "Hikrobot México",
+      "AMR México",
+      "montacargas autónomo",
+      "robots para almacén",
+      "automatización de almacenes",
+      "Hikrobot Guadalajara"
+    ],
+    is_active: true,
+    sort_order: 10
   },
 ];
 
@@ -4942,4 +5091,5 @@ export const STATIC_CATALOG_PRODUCTS: CatalogProduct[] = [
   ...UNIFI_CATALOG_PRODUCTS,
   ...HIKVISION_CATALOG_PRODUCTS,
   ...TIANDY_CATALOG_PRODUCTS,
+  ...ROBOTS_CATALOG_PRODUCTS,
 ];

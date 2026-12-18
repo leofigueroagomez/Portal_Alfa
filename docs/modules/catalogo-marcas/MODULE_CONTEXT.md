@@ -26,6 +26,7 @@ El objetivo de esta sección pública (`/marcas`, `/marcas/[marca]`, `/marcas/[m
   - **Ubiquiti UniFi** (`/marcas/unifi`): 63 modelos oficiales curados (Access Points Wi-Fi 7/6, Cloud Gateways 10G, switches PoE++ Capa 3, UniFi Protect 4K/AI y UniFi Access/UPS), generados desde el catálogo oficial de SYSCOM **sin exponer precios ni costos**, con imágenes locales optimizadas `.webp` en `public/catalog/unifi/`.
   - **Sonos** (`/marcas/sonos`): 32 modelos oficiales (teatro en casa, bocinas Era, subwoofers, portátiles, Sonos Amp/Port, Sonos Architectural, accesorios). Catálogo cargado desde la lista de precios oficial de distribuidor (`SONOS LP Abril 2025`), **sin exponer precios**. Ver imágenes pendientes en `public/catalog/sonos/`.
   - **Hikvision** (`/marcas/hikvision`) y **Tiandy** (`/marcas/tiandy`): catálogos de videovigilancia y control de acceso en `lib/catalogData/hikvision.ts` y `lib/catalogData/tiandy.ts`.
+  - **Robots** (2026-12-18, `lib/catalogData/robots.ts`): 76 robots completos de **Keenon** (12), **Pudu** (15), **Unitree** (14), **Dobot** (17) e **Hikrobot** (18). Sin precios, costos ni proveedor; no incluye refacciones ni accesorios. Imágenes `.webp` en `public/catalog/{keenon,pudu,unitree,dobot,hikrobot}/`. `model` lleva el nombre comercial y `sku` la clave del distribuidor. La landing de las cinco marcas es `/robots`. `authorized_partner_tier` dice "Integración de robótica…" a propósito: `Pendiente de confirmar` si ALFA tiene certificación de estas marcas; tampoco hay logotipos cargados.
 
 ---
 

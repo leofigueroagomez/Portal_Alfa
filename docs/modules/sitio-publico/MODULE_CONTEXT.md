@@ -98,6 +98,11 @@ landing de ciudad. **No usarlo** en portal, ALFA OS ni rutas administrativas.
   y `FAQPage`), esta enlazada desde el footer de la landing y desde
   `/servicios/redes`, conecta con `/marcas/unifi` y esta dada de alta en
   `app/sitemap.ts`.
+- `app/robots/page.tsx` (`/robots`) ataca "robots para empresas México", "robot mesero" y
+  "robot de limpieza". Organiza por tarea (restaurantes y hoteles, limpieza, almacén,
+  manufactura, exteriores, eventos) y enlaza a las fichas del catálogo. Los prospectos
+  llegan con el interés "Robótica de servicio e industrial". No confundir con
+  `app/robots.ts`, que genera `/robots.txt`.
 - `app/hikvision-guadalajara/page.tsx` ataca "Hikvision Guadalajara" /
   "camaras Hikvision Zapopan". Sigue el mismo esquema de JSON-LD
   (`LocalBusiness`, `Service`, `BreadcrumbList` y `FAQPage`), esta enlazada

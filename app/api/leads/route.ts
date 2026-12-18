@@ -41,6 +41,7 @@ const allowedInterests = [
   "Control de acceso",
   "Automatización",
   "Integración y automatización premium",
+  "Robótica de servicio e industrial",
   "Proyecto integral llave en mano",
   "Proyecto integral",
   "Soporte y póliza ALFA OS",
