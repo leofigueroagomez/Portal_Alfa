@@ -11,6 +11,7 @@ const PUBLIC_ANALYTICS_PREFIXES = [
   "/servicios",
   "/lutron-guadalajara",
   "/simulador-audio",
+  "/robots",
   "/alfa-os",
   "/arquitectos",
   "/marcas",

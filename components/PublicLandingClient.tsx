@@ -10,6 +10,8 @@ import { COVERAGE_LINE, NAP } from "@/lib/localBusiness";
 import {
   ArrowRight,
   AudioLines,
+
+  Bot,
   Building2,
   Camera,
   CheckCircle2,
@@ -126,6 +128,13 @@ const navSystems = [
     subtitle: "Intercomunicación IP y cerraduras digitales",
     href: "/servicios/control-de-acceso",
     icon: SlidersHorizontal,
+  },
+  {
+    title: "Robots para Negocio",
+    subtitle: "Meseros, limpieza, almacén y humanoides",
+    href: "/robots",
+    icon: Bot,
+    badge: "Nuevo",
   },
 ];
 
@@ -1393,6 +1402,15 @@ export default function PublicLanding() {
                   className="transition hover:text-white"
                 >
                   Control de Acceso
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/robots"
+                  className="transition hover:text-white flex items-center gap-2"
+                >
+                  <span>Robots para Negocio</span>
+                  <span className="text-[10px] text-[#F0B8C0] bg-[#7A1F2B]/40 px-1.5 py-0.5 rounded font-semibold">Nuevo</span>
                 </Link>
               </li>
             </ul>

@@ -28,6 +28,12 @@ export function brandAdvisoryCopy(slug: string): string {
       return "Te asesoramos con el diseño del sistema: número de cámaras, cobertura por zona, resolución, grabador y almacenamiento, sin costo.";
     case "unifi":
       return "Te asesoramos con la arquitectura completa de tu red UniFi: mapa de cobertura Wi-Fi 7, switches PoE, gateways, VLANs y respaldo, sin costo.";
+    case "keenon":
+    case "pudu":
+    case "unitree":
+    case "dobot":
+    case "hikrobot":
+      return "Cuéntanos qué tarea quieres resolver. Revisamos tu espacio, recorridos y carga de trabajo para recomendarte el robot adecuado, sin costo.";
     default:
       return "Te asesoramos con la selección de equipos y la ingeniería del proyecto sin costo.";
   }
@@ -64,6 +70,12 @@ export function brandLeadInterest(slug: string): string {
       return "Videovigilancia y CCTV (Tiandy)";
     case "unifi":
       return "Redes, WiFi y Cableado (Ubiquiti UniFi)";
+    case "keenon":
+    case "pudu":
+    case "unitree":
+    case "dobot":
+    case "hikrobot":
+      return "Robótica de servicio e industrial";
     default:
       return "Integración y automatización premium";
   }
@@ -97,6 +109,15 @@ export function brandFallbackHighlights(slug: string): string[] {
         "Gestión centralizada en UniFi OS sin licencias recurrentes",
         "Diseño de red, configuración VLAN/Wi-Fi y soporte ALFA OS",
       ];
+    case "keenon":
+    case "pudu":
+    case "unitree":
+    case "dobot":
+    case "hikrobot":
+      return [
+        "Selección del modelo según tu espacio y operación",
+        "Puesta en marcha y capacitación de tu equipo",
+      ];
     default:
       return [
         "Suministro con garantía oficial en México",
@@ -124,6 +145,15 @@ export function brandCityLanding(
       return {
         href: "/hikvision-guadalajara",
         label: "Instalación Hikvision en Guadalajara y Zapopan",
+      };
+    case "keenon":
+    case "pudu":
+    case "unitree":
+    case "dobot":
+    case "hikrobot":
+      return {
+        href: "/robots",
+        label: "Robots para tu negocio: conoce las soluciones",
       };
     default:
       return null;
