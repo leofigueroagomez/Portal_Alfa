@@ -14,7 +14,20 @@ import {
   Wrench,
 } from "lucide-react";
 import FaqAccordion, { FaqItem } from "@/components/FaqAccordion";
+import LocalBusinessJsonLd from "@/components/LocalBusinessJsonLd";
 import WhatsAppLeadButton from "@/components/WhatsAppLeadButton";
+import { SITE_URL } from "@/lib/siteUrl";
+
+const pageUrl = `${SITE_URL}/arquitectos`;
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Alianzas para Arquitectos", item: pageUrl },
+  ],
+};
 
 export const metadata: Metadata = {
   title: { absolute: "Alianzas para Arquitectos e Interioristas | ALFA High End Services" },
@@ -114,6 +127,14 @@ const faqItems: FaqItem[] = [
 export default function ArquitectosPage() {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white">
+      <LocalBusinessJsonLd
+        pageUrl={pageUrl}
+        description="Programa de alianzas técnicas para despachos de arquitectura e interiorismo en Guadalajara y Zapopan: especificación en planos, iluminación Lutron, redes UniFi y audio arquitectónico."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#0A0A0A]">
         <Image
