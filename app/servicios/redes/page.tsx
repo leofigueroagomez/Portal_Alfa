@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s | ALFA" del layout raiz
   // agregue un segundo sufijo de marca.
-  title: { absolute: "Redes Empresariales y Cableado Estructurado | ALFA High End Services" },
+  title: { absolute: "Redes y Cableado Estructurado en Guadalajara | ALFA" },
   description:
     "Diseño e instalación de redes empresariales, WiFi profesional de alta densidad, cableado estructurado Cat6A/Fibra Óptica y racks de telecomunicaciones en Guadalajara y Zapopan.",
   alternates: {
     canonical: "/servicios/redes",
   },
   openGraph: {
-    title: "Redes Empresariales y Cableado Estructurado | ALFA High End Services",
+    title: "Redes y Cableado Estructurado en Guadalajara | ALFA",
     description:
       "Infraestructura tecnológica confiable: WiFi profesional sin zonas muertas, cableado estructurado y racks organizados para residencias y empresas.",
     type: "website",

@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s | ALFA" del layout raiz
   // agregue un segundo sufijo de marca.
-  title: { absolute: "Control de Iluminación Arquitectónica y Persianas | Lutron & Shelly | ALFA" },
+  title: { absolute: "Iluminación y Persianas Lutron en Guadalajara | ALFA" },
   description:
     "Especialistas en control de iluminación Lutron (HomeWorks / RadioRA 3), botoneras de diseño Palladiom y Alisse, persianas motorizadas ultra silenciosas y automatización Shelly para residencias de alto nivel.",
   alternates: {
     canonical: "/servicios/iluminacion",
   },
   openGraph: {
-    title: "Control de Iluminación Arquitectónica y Persianas | Lutron & Shelly | ALFA",
+    title: "Iluminación y Persianas Lutron en Guadalajara | ALFA",
     description:
       "Transformamos espacios a través de la luz: sistemas Lutron y distribución oficial Shelly para residencias que exigen perfección.",
     type: "website",
